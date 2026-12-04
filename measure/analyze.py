@@ -5,8 +5,8 @@ from datetime import datetime
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / "data"
-TRIM_START = {"idle_before": 10, "workload": 10, "idle_after": 20}  # seconds ignored
-
+#TRIM_START = {"idle_before": 10, "workload": 10, "idle_after": 20}  # seconds ignored
+TRIM_START = {"idle_before": 20, "workload": 10, "idle_after": 20}
 
 def parse(ts):
     ts = re.sub(r"(\.\d{6})\d+", r"\1", ts.strip()).replace("Z", "+00:00")

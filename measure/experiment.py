@@ -68,7 +68,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workload", required=True,
                     choices=["short_short", "long_in_short_out", "short_long_out"])
-    ap.add_argument("--idle", type=int, default=240)
+    ap.add_argument("--settle", type=int, default=150)
+    ap.add_argument("--idle", type=int, default=120)
+    #ap.add_argument("--idle", type=int, default=240)
     ap.add_argument("--run", type=int, default=480)
     args = ap.parse_args()
 
@@ -80,6 +82,8 @@ def main():
 
     print("Warming up the model (not measured)...")
     call("Say ready.", 3)
+    print(f"Settling: {args.settle} s - hands off the laptop")
+    time.sleep(args.settle)
 
     print(f"Idle (before): {args.idle} s - leave the laptop alone")
     s = now(); time.sleep(args.idle); phases.append(("idle_before", s, now()))

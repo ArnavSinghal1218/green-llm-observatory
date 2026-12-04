@@ -1,4 +1,4 @@
-param([int]$Seconds = 3600, [string]$Out = "measure\data\battery.csv")
+param([int]$Seconds = 3600, [string]$Out = ("measure\data\battery_" + (Get-Date -Format "yyyyMMddTHHmmss") + ".csv"))
 New-Item -ItemType Directory -Force -Path (Split-Path $Out) | Out-Null
 "utc,discharge_mw,remaining_mwh,voltage_mv,discharging" | Out-File $Out -Encoding ascii
 $end = (Get-Date).AddSeconds($Seconds)
