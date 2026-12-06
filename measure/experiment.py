@@ -7,7 +7,8 @@ from pathlib import Path
 
 import requests
 
-URL = "http://localhost:11434/api/generate"
+#URL = "http://localhost:11434/api/generate"
+URL = "http://127.0.0.1:11434/api/generate"
 MODEL = "gemma3:1b"
 DATA_DIR = Path(__file__).resolve().parent / "data"
 

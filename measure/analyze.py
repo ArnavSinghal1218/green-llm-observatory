@@ -31,7 +31,7 @@ def load_battery():
 def phase_stats(rows, start, end, trim):
     a, b = start.timestamp() + trim, end.timestamp()
     win = [(w, dis) for t, w, dis in rows if a <= t <= b]
-    if len(win) < 10:
+    if len(win) < 100:
         return None
     vals = [w for w, _ in win]
     return {"mean_w": st.mean(vals), "std_w": st.pstdev(vals), "n": len(vals),
