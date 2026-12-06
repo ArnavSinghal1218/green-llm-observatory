@@ -85,13 +85,13 @@ def main():
 
     if out_rows:
         path = DATA / "summary.csv"
-        new = not path.exists()
-        with path.open("a", newline="", encoding="utf-8") as f:
+        #new = not path.exists()
+        with path.open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
-            if new:
-                w.writerow(["trial_file", "baseline_w", "drift_w", "extra_w",
-                            "extra_wh", "input_tokens", "output_tokens",
-                            "wh_per_1k_tokens"])
+            #if new:
+            w.writerow(["trial_file", "baseline_w", "drift_w", "extra_w",
+                        "extra_wh", "input_tokens", "output_tokens",
+                        "wh_per_1k_tokens"])
             w.writerows(out_rows)
 
 
